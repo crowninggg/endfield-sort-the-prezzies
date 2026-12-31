@@ -282,7 +282,7 @@ dialog button[value="exit"] { background: #e8e3da; }
         <p>点应用图标开玩。游戏内按 F10 或点顶部文件夹，可查看成绩、导入或导出存档。记录保存在当前浏览器，关闭游戏会结束本局。</p>
         <details>
           <summary>免费游玩说明与免责声明</summary>
-          <p>非官方同人网页版，免费游玩。原作角色、标识、美术、字体及代码归鹰角网络和各自权利人所有。本站使用自制短音效，不连接官方账号或发放奖励。</p>
+          <p>非官方同人网页版，免费游玩。原作角色、标识、美术、字体、音效及代码归鹰角网络和各自权利人所有。网页版使用原创配乐，分拣的部分音效为自制。本站不连接官方账号或发放奖励。</p>
           <p>浏览器隐私模式、清理网站数据或更换设备可能影响进度。请在迁移前导出存档。本说明不授予素材再分发许可，依法应承担的责任仍适用。</p>
         </details>
         <form method="dialog"><button autofocus>知道了</button></form>
@@ -299,7 +299,7 @@ dialog button[value="exit"] { background: #e8e3da; }
   const byId = id => document.getElementById(id);
   const apps = new Map([...document.querySelectorAll('.app')].map(link => [link.dataset.app, link]));
   // Version only the embedded documents. The public URL and save origin stay stable.
-  const versions = { prezzies: '52cf93554e61', orbipom: '52a44a36ade6' };
+  const versions = { prezzies: '132fe1fb275d', orbipom: 'd26fb5134ae5' };
   const walls = {
     prezzies: ['d3c30c74d5860ed20aeed94d3ddba59f.webp', '85a5200eb6099eb3081fb9f806b6e8e5.webp', '3b58b3d7be2aa454583d2a76c1140923.webp', '7e93e19ee73ec2d307cce8cf51fefdc4.webp'],
     orbipom: ['c6c26ff988c94b835f4829e2a7c5522a.webp', 'b590a06819c6137acfb1fe59e89f9359.webp', '788ca0a176ee92e8fde265c78d8e002f.webp', '28cec0c8cb4aab9da6f834a0284c935e.webp']
