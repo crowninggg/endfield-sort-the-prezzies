@@ -59,6 +59,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 #screen { position: relative; flex: 1; overflow: hidden; container-type: size; }
 #workspace, #stage, #loading { position: absolute; inset: 0; }
 #workspace { background: #fff1d7; }
+#wallpaper {
+  position: absolute;
+  inset: 0;
+  background: var(--wall-preview, none) center / cover no-repeat;
+}
 #wallpaper img {
   position: absolute;
   width: 100%;
@@ -100,6 +105,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .app img {
   width: clamp(54px, min(9.3cqw, 16cqh), 156px);
   height: auto;
+  aspect-ratio: 1;
   border-radius: 23%;
   box-shadow: 0 4px 8px #351a141f, 0 10px 20px #56211124;
   background: #f8ad78;
@@ -174,6 +180,7 @@ dialog button[value="exit"] { background: #e8e3da; }
   .group { top: 46%; gap: 5cqh; }
 }
 @container (aspect-ratio < 1.25) {
+  #wallpaper { background-position: 42% 50%; }
   #wallpaper img { object-position: 42% 50%; }
   .group { left: 23%; width: 42cqw; }
   .apps { gap: 2cqw; }
@@ -181,6 +188,7 @@ dialog button[value="exit"] { background: #e8e3da; }
   .app { font-size: min(2cqw, 23px); }
 }
 @container (aspect-ratio < .85) {
+  #wallpaper { background-position: 75% 50%; }
   #wallpaper img { object-position: 75% 50%; }
   .group {
     top: auto; bottom: 0; left: 0; transform: none;
@@ -244,11 +252,11 @@ dialog button[value="exit"] { background: #e8e3da; }
     </header>
     <main id="screen">
       <section id="workspace" aria-label="活动桌面">
-        <picture id="wallpaper">
+        <picture id="wallpaper" style="--wall-preview:url('data:image/webp;base64,{{prezzies-preview-base64}}')">
           <source media="(min-aspect-ratio: 2/1)" srcset="assets/3b58b3d7be2aa454583d2a76c1140923.webp">
           <source media="(max-aspect-ratio: 3/2)" srcset="assets/7e93e19ee73ec2d307cce8cf51fefdc4.webp">
           <img alt="" fetchpriority="high" width="1600" height="900"
-            src="assets/85a5200eb6099eb3081fb9f806b6e8e5.webp" srcset="assets/d3c30c74d5860ed20aeed94d3ddba59f.webp 1024w, assets/85a5200eb6099eb3081fb9f806b6e8e5.webp 1600w" sizes="100vmax">
+            src="assets/9321ceee4940729f181ae6853b5a6d13.webp" srcset="assets/b6237df3ea1dd7ddcc0706ca63b28bd8.webp 1024w, assets/c3c8135fc581a60ccae3143683f020dd.webp 1280w, assets/9321ceee4940729f181ae6853b5a6d13.webp 1600w" sizes="100vw">
         </picture>
         <div class="group">
           <div class="clock"><time id="time"></time><span id="date"></span></div>
@@ -299,10 +307,10 @@ dialog button[value="exit"] { background: #e8e3da; }
   const byId = id => document.getElementById(id);
   const apps = new Map([...document.querySelectorAll('.app')].map(link => [link.dataset.app, link]));
   // Version only the embedded documents. The public URL and save origin stay stable.
-  const versions = { prezzies: '132fe1fb275d', orbipom: 'd26fb5134ae5' };
+  const versions = { prezzies: '8dd455adc5a8', orbipom: '9e5c6bb3cd63' };
   const walls = {
-    prezzies: ['d3c30c74d5860ed20aeed94d3ddba59f.webp', '85a5200eb6099eb3081fb9f806b6e8e5.webp', '3b58b3d7be2aa454583d2a76c1140923.webp', '7e93e19ee73ec2d307cce8cf51fefdc4.webp'],
-    orbipom: ['c6c26ff988c94b835f4829e2a7c5522a.webp', 'b590a06819c6137acfb1fe59e89f9359.webp', '788ca0a176ee92e8fde265c78d8e002f.webp', '28cec0c8cb4aab9da6f834a0284c935e.webp']
+    prezzies: ['b6237df3ea1dd7ddcc0706ca63b28bd8.webp', 'c3c8135fc581a60ccae3143683f020dd.webp', '9321ceee4940729f181ae6853b5a6d13.webp', '3b58b3d7be2aa454583d2a76c1140923.webp', '7e93e19ee73ec2d307cce8cf51fefdc4.webp'],
+    orbipom: ['01f9c4c2bcce2123e561cb4b45bcd528.webp', '5912cad86813a4cd43e60dada33fa9ae.webp', 'd3d85151b46791a542be09f24b2ee9f7.webp', '788ca0a176ee92e8fde265c78d8e002f.webp', '28cec0c8cb4aab9da6f834a0284c935e.webp']
   };
   const stage = byId('stage');
   const home = byId('home');
@@ -335,13 +343,14 @@ dialog button[value="exit"] { background: #e8e3da; }
 
   async function changeWall(name) {
     const turn = ++wallRequest;
-    const [small, large, wide, tablet] = walls[name];
+    const [small, medium, large, wide, tablet] = walls[name];
     const wall = byId('wallpaper').cloneNode(true);
+    wall.style.removeProperty('--wall-preview');
     const [wideSource, tabletSource] = wall.querySelectorAll('source');
     wideSource.srcset = 'assets/' + wide;
     tabletSource.srcset = 'assets/' + tablet;
     const image = wall.querySelector('img');
-    image.srcset = 'assets/' + small + ' 1024w, assets/' + large + ' 1600w';
+    image.srcset = 'assets/' + small + ' 1024w, assets/' + medium + ' 1280w, assets/' + large + ' 1600w';
     image.src = 'assets/' + large;
     try {
       await image.decode();
@@ -455,6 +464,7 @@ dialog button[value="exit"] { background: #e8e3da; }
     byId('retry').hidden = false;
   }
 
+  const gameURL = name => name + '.html?desktop=1&v=' + versions[name];
   function launch(name) {
     const link = apps.get(name);
     const title = link.textContent.trim();
@@ -462,8 +472,9 @@ dialog button[value="exit"] { background: #e8e3da; }
     const frame = document.createElement('iframe');
     frame.id = 'game-frame';
     frame.title = title;
+    frame.inert = true;
     frame.allow = 'autoplay; fullscreen';
-    frame.src = name + '.html?desktop=1&v=' + versions[name];
+    frame.src = gameURL(name);
     active = { name, frame };
     setGameView(true);
     running.querySelector('span').textContent = title;
@@ -473,7 +484,7 @@ dialog button[value="exit"] { background: #e8e3da; }
     loading.hidden = false;
     byId('retry').hidden = true;
     clearTimeout(loadTimer);
-    loadTimer = setTimeout(loadingFailed, 25000);
+    loadTimer = setTimeout(loadingFailed, 45000);
     stage.replaceChildren(frame);
     document.title = title + ' · 终末地活动桌面';
   }
@@ -486,6 +497,7 @@ dialog button[value="exit"] { background: #e8e3da; }
       clearTimeout(loadTimer);
       loading.hidden = true;
       save.hidden = false;
+      active.frame.inert = false;
       if (!guide.open && !leave.open) active.frame.focus();
     }
   });
