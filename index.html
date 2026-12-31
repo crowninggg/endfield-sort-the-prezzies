@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#202126">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>终末地 · 活动桌面</title>
-  <link rel="icon" href="assets/15b1ddc34a2bbab44eceb27e7216cb9e.webp" type="image/webp">
+  <link rel="icon" href="assets/0346e8b9bd3cdf9f7c0def64fd408f26.webp" type="image/webp">
   <style>* { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #202126; }
@@ -228,20 +228,20 @@ dialog button[value="exit"] { background: #e8e3da; }
     <main id="screen">
       <section id="workspace" aria-label="活动桌面">
         <picture id="wallpaper">
-          <source media="(min-aspect-ratio: 2/1), (max-aspect-ratio: 1/2)" srcset="assets/7baf7ced913e161a1887bccd1a11aae3.webp">
-          <source media="(min-aspect-ratio: 2/3) and (max-aspect-ratio: 3/2)" srcset="assets/f298537cc43f6cb28f4dd7b5e1df2484.webp">
+          <source media="(min-aspect-ratio: 2/1), (max-aspect-ratio: 1/2)" srcset="assets/3b58b3d7be2aa454583d2a76c1140923.webp">
+          <source media="(min-aspect-ratio: 2/3) and (max-aspect-ratio: 3/2)" srcset="assets/7e93e19ee73ec2d307cce8cf51fefdc4.webp">
           <img alt="" fetchpriority="high" width="1600" height="900"
-            src="assets/e7f738f5f108b2ae8f1131d478706aff.webp" srcset="assets/25493060221b6f24bca7aa72d5503c0c.webp 1024w, assets/e7f738f5f108b2ae8f1131d478706aff.webp 1600w" sizes="100vmax">
+            src="assets/85a5200eb6099eb3081fb9f806b6e8e5.webp" srcset="assets/d3c30c74d5860ed20aeed94d3ddba59f.webp 1024w, assets/85a5200eb6099eb3081fb9f806b6e8e5.webp 1600w" sizes="100vmax">
         </picture>
         <div class="group">
           <div class="clock"><time id="time"></time><span id="date"></span></div>
           <div class="apps">
             <a class="app" data-app="prezzies" href="#prezzies">
-              <img src="assets/15b1ddc34a2bbab44eceb27e7216cb9e.webp" width="128" height="128" alt="">
+              <img src="assets/0346e8b9bd3cdf9f7c0def64fd408f26.webp" width="128" height="128" alt="">
               <span>分拣吧！管礼员</span>
             </a>
             <a class="app" data-app="orbipom" href="#orbipom">
-              <img src="assets/87d47d56789c27126ef5d13e716b88aa.webp" width="128" height="128" alt="">
+              <img src="assets/e9a0a69234400f4613bd6ac1722e614c.webp" width="128" height="128" alt="">
               <span>融合！山团团！</span>
             </a>
           </div>
@@ -282,8 +282,8 @@ dialog button[value="exit"] { background: #e8e3da; }
   const byId = id => document.getElementById(id);
   const apps = new Map([...document.querySelectorAll('.app')].map(link => [link.dataset.app, link]));
   const walls = {
-    prezzies: ['25493060221b6f24bca7aa72d5503c0c.webp', 'e7f738f5f108b2ae8f1131d478706aff.webp', '7baf7ced913e161a1887bccd1a11aae3.webp', 'f298537cc43f6cb28f4dd7b5e1df2484.webp'],
-    orbipom: ['7a736a526dd2b9474745575c7a3d0cdc.webp', '820fdd55cff636a2071ec0e84f0120e8.webp', '43e7e103ccf466e7a7a31a3820fb56d7.webp', 'c7b6b8f15c6d6de277ffbd840cd5420e.webp']
+    prezzies: ['d3c30c74d5860ed20aeed94d3ddba59f.webp', '85a5200eb6099eb3081fb9f806b6e8e5.webp', '3b58b3d7be2aa454583d2a76c1140923.webp', '7e93e19ee73ec2d307cce8cf51fefdc4.webp'],
+    orbipom: ['c6c26ff988c94b835f4829e2a7c5522a.webp', 'b590a06819c6137acfb1fe59e89f9359.webp', '788ca0a176ee92e8fde265c78d8e002f.webp', '28cec0c8cb4aab9da6f834a0284c935e.webp']
   };
   const stage = byId('stage');
   const home = byId('home');
